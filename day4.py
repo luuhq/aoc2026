@@ -2,26 +2,14 @@ def can_cost(bc, cost):
     for i in range(cost):
         cur = bc[i]
 
-        # find the letter that should match
-        j = i
-        while cur == '?' and j < len(bc):
-            j += cost
-            if j >= len(bc):
-                continue
-            cur = bc[j]
-            if cur != '?':
-                break
-        
-        if cur == '?':
-            # any position can go here
-            continue
-
-
         j = i
         while j < len(bc):
             j += cost
             if j >= len(bc):
                 continue
+
+            if cur == '?':
+                cur = bc[j]
 
             if bc[j] == '?':
                 continue
