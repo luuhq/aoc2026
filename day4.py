@@ -1,17 +1,32 @@
-CHARS = ['r', 'o', 'y', 'g', 'b', 'v']
-
 def can_cost(bc, cost):
     for i in range(cost):
-        if bc[i] == '?':
-            continue
+        cur = bc[i]
+
+        # find the letter that should match
+        j = i
+        while cur == '?' and j < len(bc):
+            j += cost
+            if j >= len(bc):
+                continue
+            cur = bc[j]
+            if cur != '?':
+                break
         
+        if cur == '?':
+            # any position can go here
+            continue
+
+
         j = i
         while j < len(bc):
             j += cost
             if j >= len(bc):
                 continue
 
-            if bc[j] != bc[i]:
+            if bc[j] == '?':
+                continue
+
+            if bc[j] != cur:
                 return False
     
     return True
@@ -24,52 +39,26 @@ def min_cost(bc):
     return len(bc)
 
 
-
-def special_case(bc):
-    bc = list(set(bc))
-    if len(bc) == 1:
-        return True
-    if len(bc) == 2 and (bc[0] == '?' or bc[1] == '?'):
-        return True
-    
-    return False
-
-def print_cost(bc, i):
-    # print("calling bc", bc, "i", i)
-    
-    found = -1
-    while i < len(bc):
-        if bc[i] == '?':
-            found = i
-            break
-        i += 1
-    
-    if found == -1:
-        mc = min_cost(bc)
-        return mc
-    
-    cost = 10000000
-    for c in CHARS:
-        bc[found] = c
-        new_cost = print_cost(bc, found + 1)
-        if new_cost < cost:
-            cost = new_cost
-    
-    bc[found] = '?'
-
-    return cost
-
-
-
 with open("day4.input.txt", "r") as file:
     total = 0
     for barcode in file:
         barcode = list(barcode.strip())
-        if special_case(barcode):
-            total += 1
-        else:
-            cost = print_cost(barcode,0)
-            print(barcode, "=", cost)
-            total += cost
+        
+        cost = min_cost(barcode)
+        # print(barcode, "=", cost)
+        total += cost
     
-    print("total =", total)
+    print("part 1 total =", total)
+
+# part 2
+with open("day4.input.txt", "r") as file:
+    big_code = []
+    for barcode in file:
+        bc = list(barcode.strip())
+        for c in bc:
+            big_code.append(c)
+        
+    cost = min_cost(big_code)
+    # print(barcode, "=", cost)
+    
+    print("part 2 =", cost)
