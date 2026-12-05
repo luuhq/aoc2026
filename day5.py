@@ -55,7 +55,7 @@ def part2():
         for btn in BUTTONS:
             m = btn(n)
             if m > 9999:
-                m = n
+                continue
             
             if m not in seen:
                 seen.add(m)
